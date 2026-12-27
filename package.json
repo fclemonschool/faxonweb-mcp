@@ -1,0 +1,23 @@
+{
+  "name": "faxonweb-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Read-only MCP server for FaxOnWeb public fax pricing, supported destinations, and safe browser checkout handoff links.",
+  "homepage": "https://www.faxonweb.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fclemonschool/faxonweb-mcp.git"
+  },
+  "keywords": ["mcp", "model-context-protocol", "fax", "online-fax", "faxonweb", "paypal"],
+  "bin": {
+    "faxonweb-mcp": "./index.mjs"
+  },
+  "files": ["index.mjs", "catalog/public-catalog.json", "README.md", "LICENSE"],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node --test ./server.test.mjs"
+  }
+}
