@@ -8,6 +8,13 @@ It lets AI assistants check public pay-per-fax pricing, verify supported destina
 - **US fax pricing guide:** https://www.faxonweb.com/us-fax-pricing
 - **Browser handoff page:** https://www.faxonweb.com/ai-fax
 - **Repository:** https://github.com/fclemonschool/faxonweb-mcp
+- **Glama listing:** https://glama.ai/mcp/servers/fclemonschool/faxonweb-mcp
+
+[![fclemonschool/faxonweb-mcp MCP server](https://glama.ai/mcp/servers/fclemonschool/faxonweb-mcp/badges/score.svg)](https://glama.ai/mcp/servers/fclemonschool/faxonweb-mcp)
+
+## Try It Online
+
+You can view the [FaxOnWeb MCP Server listing on Glama](https://glama.ai/mcp/servers/fclemonschool/faxonweb-mcp) to browse its tools, check its quality score, and test it online with [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
 
 ## Tools
 
