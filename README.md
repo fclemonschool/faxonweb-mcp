@@ -25,6 +25,15 @@ You can view the [FaxOnWeb MCP Server listing on Glama](https://glama.ai/mcp/ser
 | `estimate_fax_price` | Yes | Exact USD price estimate for a destination and page count (enforces Brazil ≤ 5 pages, China ≤ 3 pages, others ≤ 200). Creates no order. |
 | `create_browser_handoff_link` | Yes | Builds a safe `https://www.faxonweb.com/ai-fax` URL containing only whitelisted query params (`lang`, `country`, `pages`, `utm_source=ai-agent`). |
 
+## Example tool inputs
+
+Use the JSON object as the tool arguments. Omit language for English.
+
+- `get_fax_service_info` — `{"language": "en"}`
+- `list_supported_destinations` — `{"language": "de"}`
+- `estimate_fax_price` — `{"country": "US", "pages": 5, "language": "en"}`
+- `create_browser_handoff_link` — `{"country": "JP", "pages": 2, "language": "ja"}`
+
 ## Privacy & Safety Boundaries
 
 - **No sending / no payments / no uploads:** FaxOnWeb does not expose a public sending API. Users review their document, fax number, live price, and PayPal approval directly in their browser.
@@ -34,7 +43,7 @@ You can view the [FaxOnWeb MCP Server listing on Glama](https://glama.ai/mcp/ser
 
 ## Install the local bundle
 
-Download [faxonweb-mcp.mcpb](https://github.com/fclemonschool/faxonweb-mcp/releases/download/v1.0.0/faxonweb-mcp.mcpb) and open it in an MCPB-compatible client with Node.js 22 or newer. No API key is required. The bundle uses a pricing snapshot. Confirm the current quote in the browser before paying.
+Download [faxonweb-mcp.mcpb](https://github.com/fclemonschool/faxonweb-mcp/releases/download/v1.0.1/faxonweb-mcp.mcpb) and open it in an MCPB-compatible client with Node.js 22 or newer. No API key is required. The bundle uses a pricing snapshot. Confirm the current quote in the browser before paying.
 
 ## Client Configuration
 

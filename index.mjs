@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const SITE_ORIGIN = 'https://www.faxonweb.com';
 const SUPPORTED_LANGUAGES = ['en', 'de', 'fr', 'es', 'it', 'ja'];
 const PROTOCOL_VERSION = '2024-11-05';
-const SERVER_INFO = { name: 'faxonweb-mcp', version: '1.0.0' };
+const SERVER_INFO = { name: 'faxonweb-mcp', version: '1.0.1' };
 
 export function loadCatalog(catalogPath) {
   const source = catalogPath ?? process.env.FAXONWEB_CATALOG_PATH ?? new URL('./catalog/public-catalog.json', import.meta.url);
@@ -60,9 +60,11 @@ function getGuideUrl(catalogData, lang, code) {
 export const TOOL_DEFINITIONS = [
   {
     name: 'get_fax_service_info',
-    description:
-      'Get FaxOnWeb public pricing, supported file formats, destination count, payment-on-delivery policy, and official URLs. Read-only; never accepts documents, fax numbers, emails, or payment details.',
+    title: 'Fax service and payment policy',
+    description: 'Check file formats, base pricing and PayPal authorization and capture rules before preparing a fax. Returns the catalog summary and official links. For a page-specific estimate use estimate_fax_price. Example: {"language": "en"}',
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     inputSchema: {
+      examples: [{"language": "en"}],
       type: 'object',
       properties: {
         language: {
@@ -76,9 +78,11 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'list_supported_destinations',
-    description:
-      'List all 29 supported outbound fax destination countries with dial codes, per-destination page limits, and localized guide URLs. Read-only.',
+    title: 'Supported fax destinations',
+    description: 'Find supported outbound fax countries before quoting. Returns localized names, two-letter codes, dialing prefixes, page limits and guide URLs. Use the country code, not the dialing prefix, for estimates. Example: {"language": "de"}',
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     inputSchema: {
+      examples: [{"language": "de"}],
       type: 'object',
       properties: {
         language: {
@@ -92,9 +96,11 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'estimate_fax_price',
-    description:
-      'Estimate the public one-time USD price for sending an outbound fax to a supported destination without creating an order. Enforces per-country page limits (for example Brazil <= 5, China <= 3, others <= 200).',
+    title: 'Estimate a one-time fax price',
+    description: 'Calculate the tax-inclusive USD total and extra-page charges from the bundled catalog. Count the cover sheet. Unsupported destinations or excess pages return an error. Verify the live quote at checkout. No order is created. Example: {"country": "US", "pages": 5, "language": "en"}',
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     inputSchema: {
+      examples: [{"country": "US", "pages": 5, "language": "en"}],
       type: 'object',
       required: ['country', 'pages'],
       properties: {
@@ -119,9 +125,11 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'create_browser_handoff_link',
-    description:
-      'Generate a safe, read-only FaxOnWeb browser checkout handoff URL (/ai-fax) containing only language, optional destination country, and optional estimated page count. Never creates an order, uploads a document, or accepts private data.',
+    title: 'Prepare a browser checkout link',
+    description: 'Return a FaxOnWeb URL for the user to open manually. Only include country, page count and language. Never supply a fax number, file or payment data. Does not open the browser, create an order, charge or send. Example: {"country": "JP", "pages": 2, "language": "ja"}',
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     inputSchema: {
+      examples: [{"country": "JP", "pages": 2, "language": "ja"}],
       type: 'object',
       properties: {
         country: {

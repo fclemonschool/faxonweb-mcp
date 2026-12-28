@@ -8,12 +8,12 @@
     "source": "github"
   },
   "websiteUrl": "https://www.faxonweb.com/ai-fax",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/fclemonschool/faxonweb-mcp/releases/download/v1.0.0/faxonweb-mcp.mcpb",
-      "fileSha256": "6e22c9f93ecd7ee499438abea267566973ba211c4501c00c0ab5da3eeda59610",
+      "identifier": "https://github.com/fclemonschool/faxonweb-mcp/releases/download/v1.0.1/faxonweb-mcp.mcpb",
+      "fileSha256": "12a043b613ac3acd74308e77b3ed1852ff9b2b184a9840ae8235a472d9960391",
       "transport": {
         "type": "stdio"
       }

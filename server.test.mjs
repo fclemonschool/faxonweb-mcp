@@ -179,3 +179,28 @@ describe('faxonweb-mcp read-only server', () => {
     }
   });
 });
+
+it('executes every advertised example locally with consistent release versions', async () => {
+  const { readFileSync } = await import('node:fs');
+  const call = (method, params = {}) => handleRequest({ jsonrpc: '2.0', id: 1, method, params }, catalog).result;
+  const version = call('initialize').serverInfo.version;
+  for (const file of ['package.json', 'manifest.json', 'server.json']) {
+    assert.equal(JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8')).version, version);
+  }
+  const tools = call('tools/list').tools;
+  assert.equal(tools.length, 4);
+  for (const tool of tools) {
+    assert.equal(tool.annotations.readOnlyHint, true);
+    assert.ok(tool.inputSchema.examples.length);
+    for (const args of tool.inputSchema.examples) {
+      const result = call('tools/call', { name: tool.name, arguments: args });
+      assert.ok(!result.isError);
+      const data = JSON.parse(result.content[0].text);
+      assert.equal(data.language, args.language);
+      if (tool.name === 'estimate_fax_price') assert.equal(data.totalPriceUsd, '2.89');
+      if (tool.name === 'create_browser_handoff_link') assert.equal(data.createsOrder, false);
+      if (tool.name === 'list_supported_destinations') assert.equal(data.count, data.destinations.length);
+      if (tool.name === 'get_fax_service_info') assert.ok(data.paymentDeliveryPolicy);
+    }
+  }
+});
