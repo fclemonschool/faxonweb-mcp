@@ -1,0 +1,15 @@
+{
+  "manifest_version": "0.3",
+  "name": "faxonweb-mcp",
+  "display_name": "FaxOnWeb",
+  "version": "1.0.0",
+  "description": "Check fax prices and destinations and open browser checkout. Read-only, no sending or payments.",
+  "author": { "name": "FaxOnWeb", "url": "https://www.faxonweb.com" },
+  "homepage": "https://www.faxonweb.com/ai-fax",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "index.mjs",
+    "mcp_config": { "command": "node", "args": ["${__dirname}/index.mjs"] }
+  }
+}

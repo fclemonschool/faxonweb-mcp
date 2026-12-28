@@ -1,6 +1,6 @@
 # FaxOnWeb MCP Server (Read-Only)
 
-Zero-dependency stdio **Model Context Protocol (MCP)** server backed by [FaxOnWeb](https://www.faxonweb.com/)'s signed public catalog (`catalog/public-catalog.json`, mirrored at `https://www.faxonweb.com/.well-known/ai-catalog.json`).
+Zero-dependency stdio **Model Context Protocol (MCP)** server backed by [FaxOnWeb](https://www.faxonweb.com/)'s bundled public pricing catalog (`catalog/public-catalog.json`). The [AI catalog](https://www.faxonweb.com/.well-known/ai-catalog.json) is a separate discovery document.
 
 It lets AI assistants check public pay-per-fax pricing, verify supported destinations and page limits, and generate a safe browser checkout handoff link—**without ever handling documents, recipient fax numbers, email addresses, or payment details**.
 
@@ -31,6 +31,10 @@ You can view the [FaxOnWeb MCP Server listing on Glama](https://glama.ai/mcp/ser
 - **Pay after confirmed delivery:** PayPal authorizes before sending and is captured only after confirmed delivery. Final failure starts a void or refund attempt.
 - **Strict allowlist:** Unexpected extra arguments (such as fax numbers, filenames, or email addresses) are ignored and never placed into URLs or responses.
 - **Zero runtime dependencies:** Uses only Node.js built-ins (`node:fs`, `node:readline`, `node:url`). Requires Node.js ≥ 22.
+
+## Install the local bundle
+
+Download [faxonweb-mcp.mcpb](https://github.com/fclemonschool/faxonweb-mcp/releases/download/v1.0.0/faxonweb-mcp.mcpb) and open it in an MCPB-compatible client with Node.js 22 or newer. No API key is required. The bundle uses a pricing snapshot. Confirm the current quote in the browser before paying.
 
 ## Client Configuration
 
