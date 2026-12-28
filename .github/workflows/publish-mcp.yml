@@ -1,0 +1,23 @@
+name: Publish MCP Registry metadata
+on: workflow_dispatch
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    if: github.repository == 'fclemonschool/faxonweb-mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify public bundle and publish with GitHub OIDC
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/server.json" -o server.json
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.45/mcp-publisher_linux_amd64.tar.gz" -o publisher.tar.gz
+          echo 'bc5788bfe84a5766eaed844a17116c12dc4ea1e90d840fa2fa723f7561d05a83  publisher.tar.gz' | sha256sum -c -
+          tar xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher validate
+          curl -fsSL "$(jq -er '.packages[0].identifier' server.json)" -o release.mcpb
+          echo "$(jq -er '.packages[0].fileSha256' server.json)  release.mcpb" | sha256sum -c -
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
