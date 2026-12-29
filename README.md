@@ -12,6 +12,15 @@ It lets AI assistants check public pay-per-fax pricing, verify supported destina
 
 [![fclemonschool/faxonweb-mcp MCP server](https://glama.ai/mcp/servers/fclemonschool/faxonweb-mcp/badges/score.svg)](https://glama.ai/mcp/servers/fclemonschool/faxonweb-mcp)
 
+## About FaxOnWeb
+
+**FaxOnWeb** ([faxonweb.com](https://www.faxonweb.com/)) lets you send a one-time online fax from a browser with no FaxOnWeb account and no monthly subscription.
+
+- **Pricing:** USD 2.89 for up to 5 pages (+USD 0.39 per additional page where supported, taxes included; Brazil max 5 pages, China max 3 pages)
+- **Payment:** PayPal authorization before sending, captured only after confirmed delivery (final failure starts releasing the uncaptured authorization)
+- **Preview & proof:** Browser preview for PDF, JPG & PNG before sending; downloadable English PDF transmission confirmation after delivery (email copy when available)
+- **Guides:** [PayPal online fax](https://www.faxonweb.com/online-fax-paypal) · [Pay-per-fax vs monthly plans](https://www.faxonweb.com/pay-per-fax-vs-monthly-fax) · [iPhone browser fax](https://www.faxonweb.com/send-fax-from-iphone)
+
 ## Try It Online
 
 You can view the [FaxOnWeb MCP Server listing on Glama](https://glama.ai/mcp/servers/fclemonschool/faxonweb-mcp) to browse its tools, check its quality score, and test it online with [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
