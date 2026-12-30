@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.fclemonschool/faxonweb-mcp",
   "title": "FaxOnWeb",
-  "description": "Check fax prices, formats, cover sheets, and browser checkout. Read-only, no sending or payments.",
+  "description": "Check fax prices, availability, cover sheets, and browser checkout. Read-only, zero-PII.",
   "repository": {
     "url": "https://github.com/fclemonschool/faxonweb-mcp",
     "source": "github"
   },
   "websiteUrl": "https://www.faxonweb.com/ai-fax",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "remotes": [
     {
       "type": "streamable-http",
