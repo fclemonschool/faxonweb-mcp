@@ -1,9 +1,10 @@
 # FaxOnWeb MCP Server (Read-Only)
 
-Zero-dependency stdio **Model Context Protocol (MCP)** server backed by [FaxOnWeb](https://www.faxonweb.com/)'s bundled public pricing catalog (`catalog/public-catalog.json`). The [AI catalog](https://www.faxonweb.com/.well-known/ai-catalog.json) is a separate discovery document.
+Read-only **Model Context Protocol (MCP)** server backed by [FaxOnWeb](https://www.faxonweb.com/)'s public service catalog (`catalog/public-catalog.json`). Available both as a **hosted Remote Streamable HTTP endpoint** (`https://www.faxonweb.com/mcp`, no install required) and as a zero-dependency local stdio server. The [AI catalog](https://www.faxonweb.com/.well-known/ai-catalog.json) is a separate discovery document.
 
-It lets AI assistants check public pay-per-fax pricing, verify supported destinations and page limits, and generate a safe browser checkout handoff link—**without ever handling documents, recipient fax numbers, email addresses, or payment details**.
+It lets AI assistants check public pay-per-fax pricing, verify supported destinations and page limits, check number formatting examples, browse free cover sheet templates, and generate a safe browser checkout handoff link—**without ever handling documents, recipient fax numbers, email addresses, or payment details**.
 
+- **Remote MCP endpoint (HTTP):** `https://www.faxonweb.com/mcp`
 - **Website:** https://www.faxonweb.com/
 - **US fax pricing guide:** https://www.faxonweb.com/us-fax-pricing
 - **Browser handoff page:** https://www.faxonweb.com/ai-fax
@@ -11,6 +12,35 @@ It lets AI assistants check public pay-per-fax pricing, verify supported destina
 - **Glama listing:** https://glama.ai/mcp/servers/fclemonschool/faxonweb-mcp
 
 [![fclemonschool/faxonweb-mcp MCP server](https://glama.ai/mcp/servers/fclemonschool/faxonweb-mcp/badges/score.svg)](https://glama.ai/mcp/servers/fclemonschool/faxonweb-mcp)
+
+## Remote HTTP Endpoint (No Install)
+
+Connect any MCP client that supports **Streamable HTTP** (`2025-03-26` or `2024-11-05`) directly—no Node.js installation or API key is required.
+
+- **Endpoint:** `https://www.faxonweb.com/mcp`
+- **Transport:** Stateless HTTP `POST` (`OPTIONS` CORS enabled)
+- **Mode:** Read-only, Zero-PII, no authentication required
+
+```json
+{
+  "mcpServers": {
+    "faxonweb": {
+      "url": "https://www.faxonweb.com/mcp"
+    }
+  }
+}
+```
+
+### Remote HTTP Tools (6 Read-Only Tools)
+
+| Tool | Read-Only | Purpose |
+|---|---|---|
+| `get_fax_service_info` | Yes | Public pricing (USD 2.89 up to 5 pages, USD 0.39/extra page, tax included), supported formats, policy, unsupported features, and official URLs. |
+| `list_supported_destinations` | Yes | All 29 supported outbound fax destinations with dial codes, per-country page limits, and localized guide URLs. |
+| `estimate_fax_price` | Yes | Exact USD price estimate for a destination and page count (enforces Brazil ≤ 5 pages, China ≤ 3 pages, others ≤ 200). Creates no order. |
+| `create_browser_handoff_link` | Yes | Builds a safe `https://www.faxonweb.com/ai-fax` URL containing only whitelisted query params (`lang`, `country`, `pages`, `utm_source=ai-agent`). |
+| `get_fax_number_format_guide` | Yes | Dialing prefix, fictional format example, disclaimer, page limit, and official guide URL for a supported country. Never accepts real recipient fax numbers. |
+| `get_cover_sheet_templates` | Yes | Lists the 4 free, ad-free blank PDF fax cover sheet templates and the local-only browser cover sheet generator URL. |
 
 ## About FaxOnWeb
 
@@ -25,7 +55,9 @@ It lets AI assistants check public pay-per-fax pricing, verify supported destina
 
 You can view the [FaxOnWeb MCP Server listing on Glama](https://glama.ai/mcp/servers/fclemonschool/faxonweb-mcp) to browse its tools, check its quality score, and test it online with [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
 
-## Tools
+## Local Stdio Tools
+
+The bundled local stdio server exposes these 4 read-only tools:
 
 | Tool | Read-Only | Purpose |
 |---|---|---|
@@ -42,19 +74,21 @@ Use the JSON object as the tool arguments. Omit language for English.
 - `list_supported_destinations` — `{"language": "de"}`
 - `estimate_fax_price` — `{"country": "US", "pages": 5, "language": "en"}`
 - `create_browser_handoff_link` — `{"country": "JP", "pages": 2, "language": "ja"}`
+- `get_fax_number_format_guide` *(Remote HTTP)* — `{"country": "DE", "language": "en"}`
+- `get_cover_sheet_templates` *(Remote HTTP)* — `{"language": "en"}`
 
 ## Privacy & Safety Boundaries
 
 - **No sending / no payments / no uploads:** FaxOnWeb does not expose a public sending API. Users review their document, fax number, live price, and PayPal approval directly in their browser.
 - **Pay after confirmed delivery:** PayPal authorizes before sending and is captured only after confirmed delivery. Final failure starts a void or refund attempt.
 - **Strict allowlist:** Unexpected extra arguments (such as fax numbers, filenames, or email addresses) are ignored and never placed into URLs or responses.
-- **Zero runtime dependencies:** Uses only Node.js built-ins (`node:fs`, `node:readline`, `node:url`). Requires Node.js ≥ 22.
+- **Zero runtime dependencies (local stdio):** Uses only Node.js built-ins (`node:fs`, `node:readline`, `node:url`). Requires Node.js ≥ 22.
 
 ## Install the local bundle
 
 Download [faxonweb-mcp.mcpb](https://github.com/fclemonschool/faxonweb-mcp/releases/download/v1.0.1/faxonweb-mcp.mcpb) and open it in an MCPB-compatible client with Node.js 22 or newer. No API key is required. The bundle uses a pricing snapshot. Confirm the current quote in the browser before paying.
 
-## Client Configuration
+## Client Configuration (Local Stdio)
 
 ### Claude Desktop (`claude_desktop_config.json`)
 
