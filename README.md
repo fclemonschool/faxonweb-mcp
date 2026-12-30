@@ -1,8 +1,8 @@
 # FaxOnWeb MCP Server (Read-Only)
 
-Read-only **Model Context Protocol (MCP)** server backed by [FaxOnWeb](https://www.faxonweb.com/)'s public service catalog (`catalog/public-catalog.json`). Available both as a **hosted Remote Streamable HTTP endpoint** (`https://www.faxonweb.com/mcp`, no install required) and as a zero-dependency local stdio server. The [AI catalog](https://www.faxonweb.com/.well-known/ai-catalog.json) is a separate discovery document.
+Read-only **Model Context Protocol (MCP)** server backed by [FaxOnWeb](https://www.faxonweb.com/)'s public service catalog (`catalog/public-catalog.json`). Available both as a **hosted Remote Streamable HTTP endpoint** (`https://www.faxonweb.com/mcp`, **v1.2.0**, no install required) and as a zero-dependency local stdio server. The [AI catalog](https://www.faxonweb.com/.well-known/ai-catalog.json) is a separate discovery document.
 
-It lets AI assistants check public pay-per-fax pricing, verify supported destinations and page limits, check number formatting examples, browse free cover sheet templates, and generate a safe browser checkout handoff link—**without ever handling documents, recipient fax numbers, email addresses, or payment details**.
+It lets AI assistants check live service availability, public pay-per-fax pricing, supported destinations and page limits, number formatting examples, free cover sheet templates, and generate a safe browser checkout handoff link—**without ever handling documents, recipient fax numbers, email addresses, or payment details**.
 
 - **Remote MCP endpoint (HTTP):** `https://www.faxonweb.com/mcp`
 - **Website:** https://www.faxonweb.com/
@@ -13,12 +13,13 @@ It lets AI assistants check public pay-per-fax pricing, verify supported destina
 
 [![fclemonschool/faxonweb-mcp MCP server](https://glama.ai/mcp/servers/fclemonschool/faxonweb-mcp/badges/score.svg)](https://glama.ai/mcp/servers/fclemonschool/faxonweb-mcp)
 
-## Remote HTTP Endpoint (No Install)
+## Remote HTTP Endpoint (No Install, v1.2.0)
 
 Connect any MCP client that supports **Streamable HTTP** (`2025-03-26` or `2024-11-05`) directly—no Node.js installation or API key is required.
 
 - **Endpoint:** `https://www.faxonweb.com/mcp`
 - **Transport:** Stateless HTTP `POST` (`OPTIONS` CORS enabled)
+- **Capabilities:** `tools`, `resources`, `prompts`
 - **Mode:** Read-only, Zero-PII, no authentication required
 
 ```json
@@ -31,16 +32,32 @@ Connect any MCP client that supports **Streamable HTTP** (`2025-03-26` or `2024-
 }
 ```
 
-### Remote HTTP Tools (6 Read-Only Tools)
+### Remote HTTP Tools (7 Read-Only Tools)
 
 | Tool | Read-Only | Purpose |
 |---|---|---|
 | `get_fax_service_info` | Yes | Public pricing (USD 2.89 up to 5 pages, USD 0.39/extra page, tax included), supported formats, policy, unsupported features, and official URLs. |
 | `list_supported_destinations` | Yes | All 29 supported outbound fax destinations with dial codes, per-country page limits, and localized guide URLs. |
 | `estimate_fax_price` | Yes | Exact USD price estimate for a destination and page count (enforces Brazil ≤ 5 pages, China ≤ 3 pages, others ≤ 200). Creates no order. |
-| `create_browser_handoff_link` | Yes | Builds a safe `https://www.faxonweb.com/ai-fax` URL containing only whitelisted query params (`lang`, `country`, `pages`, `utm_source=ai-agent`). |
+| `create_browser_handoff_link` | Yes | Builds a safe `https://www.faxonweb.com/ai-fax` URL containing only whitelisted query params (`lang`, `country`, `pages`, `cover`, `utm_source=ai-agent`). |
 | `get_fax_number_format_guide` | Yes | Dialing prefix, fictional format example, disclaimer, page limit, and official guide URL for a supported country. Never accepts real recipient fax numbers. |
 | `get_cover_sheet_templates` | Yes | Lists the 4 free, ad-free blank PDF fax cover sheet templates and the local-only browser cover sheet generator URL. |
+| `check_service_availability` | Yes | Checks the live public FaxOnWeb availability endpoint (`normal`, `draining`, `maintenance`, `recovering`) and whether browser checkout is accepting orders. |
+
+### Remote HTTP Resources (3 Read-Only JSON Resources)
+
+| URI | MIME Type | Contents |
+|---|---|---|
+| `faxonweb://catalog` | `application/json` | Public pricing, supported file formats, PayPal policy, and official URLs. |
+| `faxonweb://destinations` | `application/json` | All 29 supported countries with dial codes, page limits, fictional format examples, and guide URLs. |
+| `faxonweb://cover-sheets` | `application/json` | All 4 blank PDF cover sheet templates and local-only generator URL. |
+
+### Remote HTTP Prompts (2 Workflow Prompts)
+
+| Prompt | Arguments | Purpose |
+|---|---|---|
+| `prepare_one_time_fax` | `country`, `pages`, `cover`, `language` (all optional) | Step-by-step Zero-PII workflow: check availability, estimate price, verify format, and generate a safe `/ai-fax` handoff link. |
+| `choose_fax_cover_sheet` | `language`, `use_case` (all optional) | Recommends one of the 4 free, ad-free blank PDF fax cover sheet templates. |
 
 ## About FaxOnWeb
 
@@ -73,9 +90,10 @@ Use the JSON object as the tool arguments. Omit language for English.
 - `get_fax_service_info` — `{"language": "en"}`
 - `list_supported_destinations` — `{"language": "de"}`
 - `estimate_fax_price` — `{"country": "US", "pages": 5, "language": "en"}`
-- `create_browser_handoff_link` — `{"country": "JP", "pages": 2, "language": "ja"}`
+- `create_browser_handoff_link` — `{"country": "JP", "pages": 2, "cover": "confidential", "language": "ja"}` *(cover supported on Remote HTTP)*
 - `get_fax_number_format_guide` *(Remote HTTP)* — `{"country": "DE", "language": "en"}`
 - `get_cover_sheet_templates` *(Remote HTTP)* — `{"language": "en"}`
+- `check_service_availability` *(Remote HTTP)* — `{"language": "en"}`
 
 ## Privacy & Safety Boundaries
 
