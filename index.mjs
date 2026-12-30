@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const SITE_ORIGIN = 'https://www.faxonweb.com';
 const SUPPORTED_LANGUAGES = ['en', 'de', 'fr', 'es', 'it', 'ja'];
 const PROTOCOL_VERSION = '2024-11-05';
-const SERVER_INFO = { name: 'faxonweb-mcp', version: '1.0.1' };
+const SERVER_INFO = { name: 'faxonweb-mcp', version: '1.2.0' };
 
 export function loadCatalog(catalogPath) {
   const source = catalogPath ?? process.env.FAXONWEB_CATALOG_PATH ?? new URL('./catalog/public-catalog.json', import.meta.url);

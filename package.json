@@ -1,6 +1,6 @@
 {
   "name": "faxonweb-mcp",
-  "version": "1.0.1",
+  "version": "1.2.0",
   "type": "module",
   "license": "MIT",
   "description": "Read-only MCP server for FaxOnWeb public fax pricing, supported destinations, and safe browser checkout handoff links.",
